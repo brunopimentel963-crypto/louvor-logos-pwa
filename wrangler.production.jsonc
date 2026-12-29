@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "louvor-logos",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-29",
+  "keep_vars": true,
+  "services": [{"binding": "ASSETS", "service": "louvor-logos-assets"}],
+  "d1_databases": [{"binding": "DB", "database_name": "louvor-logos", "database_id": "00d4db65-a537-4b2c-bc55-7790d9174501", "migrations_dir": "migrations"}],
+  "vars": {"PUBLIC_ORIGIN": "https://louvor-logos.louvoradlogosgja.workers.dev", "ADMIN_EMAIL": "louvoradlogosgja@gmail.com"},
+  "observability": {"enabled": true, "logs": {"enabled": true, "invocation_logs": false}}
+}

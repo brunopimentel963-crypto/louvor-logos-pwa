@@ -1,0 +1,9 @@
+import React,{useEffect,useState} from "react";
+import {Download,X} from "lucide-react";
+interface PromptEvent extends Event {prompt:()=>Promise<void>;userChoice:Promise<{outcome:string}>}
+export function InstallHelp(){
+ const [prompt,setPrompt]=useState<PromptEvent|null>(null),[open,setOpen]=useState(false),[installed,setInstalled]=useState(()=>matchMedia("(display-mode: standalone)").matches||(navigator as any).standalone===true);
+ useEffect(()=>{const listener=(e:Event)=>{e.preventDefault();setPrompt(e as PromptEvent)};const done=()=>{setInstalled(true);setPrompt(null);setOpen(false)};window.addEventListener("beforeinstallprompt",listener);window.addEventListener("appinstalled",done);return()=>{window.removeEventListener("beforeinstallprompt",listener);window.removeEventListener("appinstalled",done)}},[]);
+ if(installed)return null;
+ return <><button className="install-action" onClick={async()=>{if(prompt){await prompt.prompt();const result=await prompt.userChoice;if(result.outcome==="accepted")setInstalled(true);setPrompt(null)}else setOpen(true)}}><Download size={17}/> Instalar aplicativo</button>{open&&<div className="overlay" onClick={()=>setOpen(false)}><section className="modal" role="dialog" aria-modal="true" aria-label="Instalar Louvor Logos" onClick={e=>e.stopPropagation()}><div className="modal-head"><h2>Instalar Louvor Logos</h2><button className="icon" aria-label="Fechar" onClick={()=>setOpen(false)}><X/></button></div><p><strong>Android:</strong> abra no Chrome, toque no menu ⋮ e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.</p><p><strong>iPhone:</strong> abra no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</p><p className="subtle">Não é necessária uma loja de aplicativos. A conexão com a internet é necessária para consultar e salvar dados atualizados.</p></section></div>}</>
+}

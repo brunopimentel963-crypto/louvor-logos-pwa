@@ -1,0 +1,2 @@
+import {defaultFormations,type Data} from "./model";
+export const emptyPortal=():Data=>({schemaVersion:2,members:[],events:[],songs:[],availability:[],swaps:[],feedback:[],accounts:[],notices:[],settings:{defaultTime:"19:30",maxMonthly:4,restDays:2,bandSize:3,maxBandMonthly:10,maxTotalMonthly:12,formations:structuredClone(defaultFormations),useSecondary:false,useEmergency:false,rotateFormations:true,preferCouples:true,allowDualRole:false,reminderPeriod:"week",reminderTime:"08:00"}});
